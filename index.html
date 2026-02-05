@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Pedido Especial</title>
+
+  <!-- Fonte Montserrat -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      /* Fundo gradiente rosa mágico */
+      background: linear-gradient(135deg, #ffe0f0, #ffafd6);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      position: relative;
+      max-width: 600px;
+      width: 90%;
+      padding: 40px;
+      background: rgba(34, 34, 34, 0.85); /* fundo semi-transparente para legibilidade */
+      border-radius: 14px;
+      box-shadow: 0 0 25px rgba(255, 95, 162, 0.35);
+      text-align: center;
+    }
+
+    .tela {
+      display: none;
+      text-align: center;
+    }
+
+    #telaInicial {
+      display: block;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      border-radius: 6px;
+      border: none;
+      font-size: 18px;
+      font-family: 'Montserrat', sans-serif;
+      text-align: center;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 28px;
+      font-size: 18px;
+      background: #ff5fa2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    button:hover {
+      background: #ff3f8b;
+    }
+
+    .botaoGigante {
+      width: 100%;
+      padding: 40px 20px;
+      font-size: 2rem;
+      background: #ff5fa2;
+      color: white;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin: 40px 0;
+    }
+
+    .botaoGigante:hover {
+      background: #ff3f8b;
+    }
+
+    #telaSurpresa {
+      display: none;
+      font-size: clamp(16px, 1.8vw, 22px);
+      line-height: 1.6;
+      color: #ff5fa2;
+      text-align: left;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 28px;
+      color: red;
+      animation: subir linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes subir {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Tela inicial -->
+    <div id="telaInicial" class="tela">
+      <p><strong>Digite seu nome:</strong></p>
+      <input type="text" id="nome" placeholder="Digite seu nome completo">
+      <button id="botaoConfirmar">Confirmar</button>
+    </div>
+
+    <!-- Tela 1: Tem certeza disso? -->
+    <div id="telaCerteza1" class="tela">
+      <button id="botaoCerteza1" class="botaoGigante">Tem certeza disso? 💖</button>
+    </div>
+
+    <!-- Tela 2: Tem realmente certeza? -->
+    <div id="telaCerteza2" class="tela">
+      <button id="botaoCerteza2" class="botaoGigante">Tem realmente certeza? 💍</button>
+    </div>
+
+    <!-- Tela final surpresa -->
+    <div id="telaSurpresa" class="tela">
+      <h1 id="mensagemTitulo"></h1>
+      <p id="mensagemTexto"></p>
+      <p>
+        <strong>Regras a se Cumprir:</strong>
+      </p>
+      <ol>
+        <li>PROIBIDO OLHAR PARA OUTROS HOMENS OU RESPIRAR O MESMO AR QUE OUTROS HOMENS</li>
+        <li>NAO PODE SAIR DE CASA! APENAS PARA COMER E COM SEUS PAIS (BRINCADEIRA)</li>
+        <li>DESATIVAR INSTAGRAM E TODAS AS REDES</li>
+        <li>TER UM CASAL E VIVER PRA SEMPRE COMIGO</li>
+      </ol>
+      <p>💖 João Victor Tadeu</p>
+    </div>
+
+  </div>
+
+  <script>
+    const nomeInput = document.getElementById("nome");
+    const botaoConfirmar = document.getElementById("botaoConfirmar");
+    const botaoCerteza1 = document.getElementById("botaoCerteza1");
+    const botaoCerteza2 = document.getElementById("botaoCerteza2");
+
+    botaoConfirmar.addEventListener("click", function() {
+      const nome = nomeInput.value.trim();
+      if(nome === "") {
+        alert("Por favor, digite seu nome 💕");
+        return;
+      }
+      document.getElementById("telaInicial").style.display = "none";
+      document.getElementById("telaCerteza1").style.display = "block";
+    });
+
+    botaoCerteza1.addEventListener("click", function() {
+      document.getElementById("telaCerteza1").style.display = "none";
+      document.getElementById("telaCerteza2").style.display = "block";
+    });
+
+    botaoCerteza2.addEventListener("click", function() {
+      const nome = nomeInput.value.trim();
+      document.getElementById("telaCerteza2").style.display = "none";
+      const telaSurpresa = document.getElementById("telaSurpresa");
+      telaSurpresa.style.display = "block";
+
+      document.getElementById("mensagemTitulo").innerText = `Parabéns, ${nome}!`;
+      document.getElementById("mensagemTexto").innerText = "Você acabou de assinar um pedido de casamento e confirmou que será minha esposa!";
+
+      // Chuva de corações
+      let coracoesInterval = setInterval(criarCoracao, 150);
+      setTimeout(() => clearInterval(coracoesInterval), 10000);
+    });
+
+    function criarCoracao() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (20 + Math.random() * 20) + "px";
+      heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+  </script>
+
+</body>
+</html>
